@@ -1,0 +1,10 @@
+env/
+__pycache__/
+*.pyc
+
+# Carpetas pesadas que no queremos versionar
+titles archived/
+planillas archived/
+
+# Archivos generados de ejecución (ajustar según necesidad)
+*.log
