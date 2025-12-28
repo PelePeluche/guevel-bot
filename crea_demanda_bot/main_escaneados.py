@@ -17,7 +17,7 @@ from config import users
 def main():
     base_path = os.path.dirname(os.path.abspath(__file__))
     excel_path = os.path.join(
-        base_path, "tables", "Guevel - Iniciar demanda - 2025 (escaneados parte 1).xlsx"
+        base_path, "tables", "GUEVEL TF 2025 (22-12-2025).xlsx"
     )
 
     # Verificamos si el archivo Excel existe
@@ -45,8 +45,12 @@ def main():
             print(f"Fila {index} no tiene un valor en 'Archivo', saltando...")
             continue
 
+        if pd.isna(row["CUIT"]) or row["CUIT"] == "":
+            print(f"Fila {index} no tiene un valor en 'CUIT', saltando...")
+            continue
+
         # Por cada fila en el Excel
-        case_number = str(row["Identificador"])  # Se puede ajustar la columna
+        case_number = str(row["Causa Nro."])  # Se puede ajustar la columna
         archivo = row["Archivo"]
 
         driver = setup_driver()
@@ -73,25 +77,18 @@ def main():
     data.to_excel(excel_path, index=False)
     print(f"Archivo Excel actualizado: {excel_path}")
 
-def limpiar_cuit(valor):
-    """Convierte el valor a un CUIT válido (str de int) o devuelve '0000000000' si no puede."""
-    try:
-        return str(int(float(valor)))
-    except (ValueError, TypeError):
-        return "0000000000"
 
 def execute_steps(driver, row):
-    print(row)
+    # Creamos el objeto case_data con los datos relevantes de la fila
     case_data = {
         "Archivo": row["Archivo"],
-        "Nombre o Razón Social": row["Nombre o Razón Social"],
-        # Llamamos a la función para evitar errores cuando no sea un número
-        "CUIT": limpiar_cuit(row["CUIT"]),
+        "Nombre o Razón Social": row["Nombre"],
+        "CUIT": str(row["CUIT"]).split(".")[0] if row["CUIT"] else None,
         "Repartición": row["Repartición"],
         "Orden": str(row["Orden"]).split(".")[0] if row["Orden"] else None,
         "Año": str(row["Año"]).split(".")[0] if row["Año"] else None,
-        "Domicilio": str(row["Domicilio"]).replace('*', '°').replace('?',''),
-        "Monto total": row["Monto total"],
+        "Domicilio": row["Domicilio"],
+        "Monto total": row["Monto"],
         "Tipo de Persona": row["Tipo de Persona"],
         "Causa Nro.": row["Causa Nro."],
     }

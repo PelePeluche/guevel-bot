@@ -12,7 +12,7 @@ def case_detail_escaneados(driver, case_data, numero_decreto, fecha_decreto):
     """
     wait = WebDriverWait(driver, 20)
 
-    otros_si_digo = f"OTRO SI DIGO: Se aclara que se consigna en el escrito de demanda los datos nominados como liquidación de deuda N° {case_data['Orden']}/{case_data['Año']}, a los fines facilitar al deudor reclamado datos que le permitan acceder a la información necesaria de su deuda en la página web de la Municipalidad de Córdoba, ya que dichos datos son los que utiliza la Dirección de Procuración para la identificación interna de la causas y son los que se le requieren al deudor demandado para su identificación, no obrando los mismos en el título pero pudiendo corroborarse en el portal municipal. Asimismo, se manifiesta que el N° de Resolución/ID Tributaria es el N° de causa que consta en la Sentencia de la Justicia Administrativa Municpal de Faltas, que es el título de la presente acción.-"
+    otros_si_digo = "Que manifiesto bajo fe de juramento que mi nombramiento como Procurador Municipal efectuado por Resolución N° 197/2022 del 14/03/2022 de la Secretaría de Economía y Finanzas de la Municipalidad de Córdoba se encuentra vigente, subsistiendo al día de la fecha, ratificando en todos sus términos la juramentación realizada oportunamente."
 
     try:
         # Obtener el directorio base del archivo actual
@@ -20,12 +20,7 @@ def case_detail_escaneados(driver, case_data, numero_decreto, fecha_decreto):
 
         # Definir la ruta hacia la carpeta en un nivel superior
         title_path = os.path.join(
-            base_path,
-            os.pardir,
-            os.pardir,
-            "titles",
-            "escaneos 2025",
-            case_data["Archivo"],
+            base_path, os.pardir, os.pardir, "titles", "GUEVEL TF 2025 (22-12-2025)", case_data["Archivo"]
         )
 
         # Convertir la ruta a su forma absoluta
@@ -79,12 +74,10 @@ def case_detail_escaneados(driver, case_data, numero_decreto, fecha_decreto):
         )
         select_plantilla_demanda = Select(plantilla_demanda_dropdown)
         time.sleep(1)
-        select_plantilla_demanda.select_by_visible_text("DEMANDA EJECUTIVA FISCAL")
+        select_plantilla_demanda.select_by_visible_text(
+            "DEMANDA EJECUTIVA FISCAL"
+        )
         print("Plantilla de demanda seleccionada.")
-
-        print(case_data["Repartición"])
-        print(str(case_data["Orden"]) + "/" + str(case_data["Año"]))
-        print(str(case_data["Causa Nro."]))
 
         time.sleep(1)
 
@@ -111,22 +104,21 @@ def case_detail_escaneados(driver, case_data, numero_decreto, fecha_decreto):
         )
 
         case_nro_field = wait.until(
-            EC.presence_of_element_located(
-                (By.XPATH, "//input[@placeholder='Id Tributaria']")
-            )
-        )
+    EC.presence_of_element_located(
+        (By.XPATH, "//input[@placeholder='Id Tributaria']")
+    )
+)
         case_nro_field.clear()
 
         # Convierte el valor a entero y luego a cadena
         case_number = str(int(case_data["Causa Nro."]))
         case_nro_field.send_keys(case_number)
 
+
         print("Buscando el editor visual 'OTROSI DIGO'...")
         # Localizar el div editable
-        editor = driver.find_element(
-            By.CSS_SELECTOR, "div.nicEdit-main[contenteditable='true']"
-        )
-
+        editor = driver.find_element(By.CSS_SELECTOR, "div.nicEdit-main[contenteditable='true']")
+        
         time.sleep(1)
 
         print("Escribiendo en el editor visual...")
@@ -163,9 +155,11 @@ def case_detail_escaneados(driver, case_data, numero_decreto, fecha_decreto):
 
         time.sleep(0.5)
 
-        # Desplazarse hacia abajo
+              # Desplazarse hacia abajo
         print("Haciendo scroll hasta el final de la página...")
         driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+
+        time.sleep(1)
 
         # Adjuntos
         print("Haciendo clic en 'Adjuntos'...")
@@ -185,7 +179,7 @@ def case_detail_escaneados(driver, case_data, numero_decreto, fecha_decreto):
         select_tipo_archivo.select_by_visible_text("Título Ejecutivo - Otros")
         print("Tipo de archivo seleccionado.")
 
-        time.sleep(0.5)
+        time.sleep(1)
 
         # Cargar archivo
         print("Verificando si el campo de archivo está presente y es interactuable...")
@@ -200,7 +194,7 @@ def case_detail_escaneados(driver, case_data, numero_decreto, fecha_decreto):
         )
         agregar_button.click()
 
-        time.sleep(10)
+        time.sleep(2)
 
         dialog_close_button = wait.until(
             EC.element_to_be_clickable((By.CSS_SELECTOR, "span.ui-icon-closethick"))

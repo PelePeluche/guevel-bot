@@ -5,6 +5,10 @@ __pycache__/
 # Carpetas pesadas que no queremos versionar
 titles archived/
 planillas archived/
+titles/
 
 # Archivos generados de ejecución (ajustar según necesidad)
 *.log
+
+convert_title_to_excel/.env
+*.zip
